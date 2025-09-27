@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm nang Sản khoa: Sảy thai & Thai chết lưu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Nền xám xanh nhạt */
+        }
+        .main-container {
+            background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 100%);
+        }
+        .tab-button.active {
+            background-color: #1e3a8a; /* Xanh đậm */
+            color: white;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 15px rgba(30, 58, 138, 0.5); /* Hiệu ứng nổi bật */
+            transform: scale(1.05);
+        }
+        .tab-button {
+             transition: all 0.3s ease-in-out;
+        }
+        .table-header {
+            background-color: #1e3a8a; /* Xanh đậm */
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .content-card {
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+            border-radius: 1rem;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.3s ease-in-out;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .table-responsive {
+            display: block;
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        table {
+            width: 100%;
+        }
+        th, td {
+            vertical-align: top;
+            padding: 1rem 1.25rem;
+            line-height: 1.6;
+        }
+        th:first-child, td:first-child {
+             width: 25%;
+        }
+        ul {
+            list-style-position: inside;
+            padding-left: 1rem;
+        }
+        li {
+            margin-bottom: 0.5rem;
+        }
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: clamp(4rem, 15vw, 10rem);
+            font-weight: 800; /* Extra bold */
+            color: rgba(30, 58, 138, 0.08); /* Semi-transparent dark blue */
+            z-index: 100; /* Đưa lên trên cùng */
+            pointer-events: none;
+            user-select: none;
+            text-transform: uppercase;
+        }
+        .header-gradient {
+            background: linear-gradient(135deg, #4338ca 0%, #1e3a8a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hover\:bg-blue-50:hover {
+             background-color: #eff6ff;
+        }
+    </style>
+</head>
+<body class="main-container min-h-screen p-4 sm:p-6 lg:p-8">
+    <div class="watermark">TEAMDRCAT</div>
+
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="flex justify-center items-center gap-4">
+                 <svg class="w-12 h-12 text-blue-800" xmlns="http://www.w.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 header-gradient">Cẩm nang Sản khoa Chuyên sâu</h1>
+            </div>
+            <p class="mt-2 text-lg text-gray-600">Tổng hợp Lý thuyết: Sảy thai & Thai chết lưu</p>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="flex justify-center mb-6">
+            <div class="flex border-2 border-gray-300 rounded-full p-1 bg-gray-200">
+                <button id="tab-miscarriage" class="tab-button active text-sm sm:text-base font-semibold py-2 px-4 sm:px-8 rounded-full" onclick="switchTab('miscarriage')">
+                    Sảy Thai (Miscarriage)
+                </button>
+                <button id="tab-stillbirth" class="tab-button text-sm sm:text-base font-semibold py-2 px-4 sm:px-8 rounded-full" onclick="switchTab('stillbirth')">
+                    Thai Chết Lưu (Stillbirth)
+                </button>
+            </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-card overflow-hidden">
+            <!-- Bảng Sảy thai -->
+            <div id="content-miscarriage" class="tab-content">
+                <div class="table-responsive">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="table-header">
+                            <tr>
+                                <th scope="col" class="text-left text-sm font-bold uppercase tracking-wider">Hạng mục</th>
+                                <th scope="col" class="text-left text-sm font-bold uppercase tracking-wider">Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                            <!-- Định nghĩa -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Định nghĩa</td>
+                                <td>Sảy thai là tình trạng mất thai <strong>trước 20 tuần</strong> tuổi thai hoặc khi thai nhi có trọng lượng <strong>dưới 500g</strong>. 80% các trường hợp xảy ra trong 12 tuần đầu.</td>
+                            </tr>
+                            <!-- Nguyên nhân -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Nguyên nhân</td>
+                                <td>
+                                    <strong>- Yếu tố thai nhi:</strong> Bất thường nhiễm sắc thể (chiếm 50-75%).<br>
+                                    <strong>- Tuổi mẹ:</strong> Nguy cơ tăng khi mẹ > 35 tuổi.<br>
+                                    <strong>- Nhiễm trùng:</strong> Sốt cao, Parvovirus B19, Giang mai, Lậu cầu.<br>
+                                    <strong>- Bệnh lý của mẹ:</strong> Đái tháo đường, béo phì, cao huyết áp, bệnh lý tuyến giáp, Lupus, bất đồng nhóm máu Rh.<br>
+                                    <strong>- Lối sống & Môi trường:</strong> Rượu, thuốc lá, hóa chất công nghiệp.
+                                </td>
+                            </tr>
+                             <!-- Triệu chứng & Phân loại -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Triệu chứng & Phân loại</td>
+                                <td>
+                                    <strong>1. Dọa sảy thai (Threatened):</strong> Ra máu âm đạo, CTC đóng kín, tim thai còn.<br>
+                                    <strong>2. Sảy thai khó tránh (Inevitable):</strong> Ra máu nhiều, đau bụng, CTC đã mở.<br>
+                                    <strong>3. Sảy thai không hoàn toàn (Incomplete):</strong> Đã sảy một phần mô thai, còn sót lại.<br>
+                                    <strong>4. Sảy thai hoàn toàn (Complete):</strong> Đã tống xuất toàn bộ mô thai.<br>
+                                    <strong>5. Sảy thai nhiễm trùng (Septic):</strong> Có dấu hiệu nhiễm trùng toàn thân và tại chỗ.<br>
+                                    <strong>6. Thai lưu (Missed abortion):</strong> Thai chết nhưng còn lưu lại trong tử cung, CTC đóng.
+                                </td>
+                            </tr>
+                            <!-- Chẩn đoán -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Chẩn đoán</td>
+                                <td>
+                                    <strong>1. Lâm sàng:</strong> Dựa vào các triệu chứng cơ năng (ra máu, đau bụng) và thực thể (khám cổ tử cung).<br>
+                                    <strong>2. Cận lâm sàng:</strong>
+                                    <ul class="list-disc">
+                                        <li><strong>Siêu âm qua ngã âm đạo (tiêu chuẩn vàng):</strong>
+                                            <ul class="list-disc pl-4">
+                                                <li>Xác định vị trí túi thai (trong hay ngoài tử cung).</li>
+                                                <li>Đánh giá sự sống của thai (tim thai).</li>
+                                                <li><strong>Tiêu chuẩn chẩn đoán thai ngưng tiến triển (ACOG):</strong>
+                                                    <ul>
+                                                        <li>- CRL ≥ 7 mm không có tim thai.</li>
+                                                        <li>- Đường kính túi thai trung bình (MSD) ≥ 25 mm không có phôi thai.</li>
+                                                        <li>- Không thấy tim thai sau ≥ 2 tuần kể từ lần siêu âm thấy túi thai không có túi noãn hoàng.</li>
+                                                    </ul>
+                                                </li>
+                                                <li>Đánh giá tình trạng mô sót lại trong buồng tử cung.</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Định lượng Beta hCG (nối tiếp):</strong>
+                                             <ul class="list-disc pl-4">
+                                                <li>Rất quan trọng trong chẩn đoán phân biệt <strong>Thai kỳ không xác định vị trí (PUL)</strong>.</li>
+                                                <li>Mức tăng không đủ (<53% sau 48h) hoặc giảm chậm gợi ý thai ngoài tử cung.</li>
+                                                <li>Mức giảm nhanh (>50% sau 48h) gợi ý sảy thai.</li>
+                                             </ul>
+                                        </li>
+                                    </ul>
+                                    <strong>3. Chẩn đoán phân biệt:</strong>
+                                     <ul class="list-disc">
+                                        <li><strong>Thai ngoài tử cung:</strong> Cần loại trừ ở mọi phụ nữ trong độ tuổi sinh sản có đau bụng và/hoặc ra máu âm đạo.</li>
+                                        <li><strong>Chửa trứng:</strong> Tử cung to hơn tuổi thai, nang hoàng tuyến, β-hCG rất cao, siêu âm hình ảnh "bão tuyết".</li>
+                                        <li><strong>Chảy máu từ nguyên nhân khác:</strong> Polyp CTC, viêm lộ tuyến...</li>
+                                     </ul>
+                                </td>
+                            </tr>
+                            <!-- Xử trí -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Xử trí</td>
+                                <td>
+                                    <strong>- Dọa sảy thai:</strong> Theo dõi, nghỉ ngơi, trấn an. Cân nhắc dùng Progesterone cho các trường hợp chọn lọc (vd: sảy thai liên tiếp).<br>
+                                    <strong>- Sảy thai không hoàn toàn/khó tránh/lưu (3 lựa chọn chính):</strong><br>
+                                    <ul class="list-disc">
+                                        <li><strong>Phẫu thuật (Hút nạo - D&C):</strong> Nhanh, hiệu quả cao (>95%), lựa chọn hàng đầu khi băng huyết hoặc có dấu hiệu nhiễm trùng. Nhược điểm: xâm lấn, nguy cơ thủng tử cung, dính buồng tử cung (Asherman).</li>
+                                        <li><strong>Nội khoa (Misoprostol):</strong> Dùng thuốc (vd: 800µg đặt âm đạo) để gây co tử cung. Ưu điểm: tránh phẫu thuật, có thể thực hiện tại nhà. Nhược điểm: tỷ lệ thành công thấp hơn (~85%), có thể cần hút nạo bổ sung, ra máu kéo dài.</li>
+                                        <li><strong>Theo dõi tự nhiên (Expectant):</strong> Chờ sảy tự nhiên. Ưu điểm: không can thiệp. Nhược điểm: tỷ lệ thành công thấp nhất, thời gian không dự đoán được, có thể gây lo lắng.</li>
+                                    </ul>
+                                    <strong>- Sảy thai nhiễm trùng:</strong> Cấp cứu y khoa! Trình tự: Hồi sức tích cực → Kháng sinh phổ rộng đường tĩnh mạch → Hút sạch buồng tử cung sau khi bệnh nhân ổn định.
+                                </td>
+                            </tr>
+                            <!-- Tư vấn và Theo dõi -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Tư vấn và Theo dõi</td>
+                                <td>
+                                    <ul class="list-disc">
+                                        <li><strong>Hỗ trợ tâm lý:</strong> Công nhận sự mất mát và nỗi đau của bệnh nhân. Cung cấp thông tin về các nhóm hỗ trợ.</li>
+                                        <li><strong>Dự phòng miễn dịch Rh:</strong> Tiêm <strong>Anti-D immunoglobulin</strong> (50µg cho thai ≤12 tuần, 300µg cho thai >12 tuần) cho phụ nữ Rh-âm trong vòng 72 giờ.</li>
+                                        <li><strong>Kế hoạch hóa gia đình:</strong> Có thể bắt đầu các biện pháp tránh thai ngay lập tức nếu muốn.</li>
+                                        <li><strong>Mang thai lại:</strong> Có thể cố gắng mang thai lại sau chu kỳ kinh bình thường đầu tiên. Việc chờ đợi không được chứng minh là cải thiện kết quả.</li>
+                                        <li><strong>Sảy thai liên tiếp (Recurrent Pregnancy Loss - RPL ≥ 2 lần):</strong>
+                                            <ul class="list-disc pl-4">
+                                                <li>Cần tiến hành khảo sát toàn diện để tìm nguyên nhân.</li>
+                                                <li>Các xét nghiệm ban đầu bao gồm: khảo sát bất thường tử cung (siêu âm, HSG), xét nghiệm hội chứng Antiphospholipid (APS), và Karyotype của cả hai vợ chồng.</li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Bảng Thai chết lưu -->
+            <div id="content-stillbirth" class="tab-content hidden">
+                 <div class="table-responsive">
+                    <table class="min-w-full divide-y divide-gray-200">
+                        <thead class="table-header">
+                            <tr>
+                                <th scope="col" class="text-left text-sm font-bold uppercase tracking-wider">Hạng mục</th>
+                                <th scope="col" class="text-left text-sm font-bold uppercase tracking-wider">Chi tiết</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white divide-y divide-gray-200">
+                             <!-- Định nghĩa -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Định nghĩa</td>
+                                <td>Thai chết lưu (Stillbirth) là tình trạng thai chết <strong>từ 20 tuần 0 ngày</strong> trở đi, hoặc thai có trọng lượng ≥ 500g (theo WHO/CDC).</td>
+                            </tr>
+                            <!-- Nguy cơ cho mẹ -->
+                             <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Nguy cơ cho mẹ</td>
+                                <td>
+                                    <strong>- Rối loạn đông máu (DIC):</strong> Biến chứng nguy hiểm nhất, do thromboplastin từ mô thai hoại tử gây tiêu thụ các yếu tố đông máu. Nguy cơ tăng nếu thai lưu kéo dài > 4 tuần.<br>
+                                    <strong>- Nhiễm khuẩn:</strong> Nguy cơ cao khi ối đã vỡ, có thể gây sốc nhiễm độc.
+                                </td>
+                            </tr>
+                            <!-- Nguyên nhân -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Nguyên nhân</td>
+                                <td>
+                                    <strong>- Bệnh lý mẹ:</strong> Tiền sản giật, tăng huyết áp mạn tính, đái tháo đường, bệnh tự miễn (APS, Lupus).<br>
+                                    <strong>- Vấn đề nhau thai:</strong> Suy chức năng nhau thai, nhau bong non.<br>
+                                    <strong>- Vấn đề dây rốn:</strong> Tai nạn dây rốn (thắt nút, sa, xoắn).<br>
+                                    <strong>- Bất thường thai:</strong> Dị tật bẩm sinh, bất thường nhiễm sắc thể.<br>
+                                    <strong>- Nhiễm trùng:</strong> Viêm màng ối.<br>
+                                    <strong>- Không rõ nguyên nhân:</strong> Chiếm khoảng 1/3 các trường hợp.
+                                </td>
+                            </tr>
+                             <!-- Triệu chứng & Chẩn đoán -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Triệu chứng & Chẩn đoán</td>
+                                <td>
+                                    <strong>1. Triệu chứng:</strong>
+                                    <ul class="list-disc">
+                                        <li><strong>Thai < 20 tuần:</strong> Thường âm thầm, có thể mất dấu hiệu nghén, ra máu âm đạo ít một, tử cung nhỏ hơn tuổi thai.</li>
+                                        <li><strong>Thai > 20 tuần:</strong> Triệu chứng chính và quan trọng nhất là mẹ <strong>không cảm nhận được thai cử động</strong>. Bụng không to lên, vú có thể tiết sữa non.</li>
+                                    </ul>
+                                    <strong>2. Chẩn đoán xác định:</strong>
+                                     <ul class="list-disc">
+                                        <li><strong>Siêu âm (tiêu chuẩn vàng):</strong> Khẳng định chẩn đoán bằng việc <strong>không thấy hoạt động tim thai</strong>.</li>
+                                        <li>Các dấu hiệu siêu âm muộn (khi thai lưu đã lâu):
+                                            <ul class="list-disc pl-4">
+                                                <li><strong>Dấu hiệu Spalding:</strong> Xương sọ chồng lên nhau.</li>
+                                                <li><strong>Dấu hiệu Devel:</strong> Vòng sáng quanh đầu thai.</li>
+                                                <li><strong>Dấu hiệu Robert:</strong> Có bóng hơi trong buồng tim/mạch máu lớn.</li>
+                                                <li>Thiểu ối, thai biến dạng.</li>
+                                            </ul>
+                                        </li>
+                                     </ul>
+                                    <strong>3. Xét nghiệm bắt buộc trước can thiệp:</strong>
+                                    <ul class="list-disc">
+                                        <li><strong>Định lượng Fibrinogen</strong> và các xét nghiệm đông máu toàn bộ (PT, aPTT, tiểu cầu) để tầm soát và đánh giá mức độ DIC.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                             <!-- Xử trí -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Xử trí</td>
+                                <td>
+                                    <strong>- Nguyên tắc:</strong> Lấy thai và nhau ra để giảm nguy cơ cho mẹ và gánh nặng tâm lý.<br>
+                                    <strong>1. Chuẩn bị:</strong><br>
+                                    <ul class="list-disc">
+                                        <li>Điều chỉnh rối loạn đông máu (nếu có): Truyền các sản phẩm máu (tủa lạnh, huyết tương) để đưa Fibrinogen > 1.0-1.5 g/L.</li>
+                                        <li>Hỗ trợ tâm lý cho gia đình.</li>
+                                    </ul>
+                                    <strong>2. Lấy thai ra (phương pháp ưu tiên là sinh ngả âm đạo):</strong><br>
+                                    <ul class="list-disc">
+                                        <li><strong>Gây chuyển dạ (Induction of Labor):</strong>
+                                            <ul class="list-disc pl-4">
+                                                <li><strong>Tam cá nguyệt thứ hai (20-28 tuần):</strong> Dùng Prostaglandin liều cao (vd: Misoprostol 100-200µg đặt âm đạo mỗi 4-6 giờ) là hiệu quả nhất.</li>
+                                                <li><strong>Tam cá nguyệt thứ ba (>28 tuần):</strong> Làm chín muồi cổ tử cung (bóng Foley, Misoprostol liều thấp), sau đó truyền Oxytocin liều cao.</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Nong và gắp (D&E):</strong> Là một lựa chọn phẫu thuật ở tam cá nguyệt thứ hai, cần chuẩn bị CTC và bác sĩ có kinh nghiệm.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                            <!-- Tư vấn & Theo dõi -->
+                            <tr class="hover:bg-blue-50">
+                                <td class="font-bold text-gray-800">Tư vấn & Theo dõi</td>
+                                <td>
+                                    <ul class="list-disc">
+                                        <li><strong>Chăm sóc mất mát chu sinh (Bereavement Care):</strong> Rất quan trọng! Công nhận nỗi đau, khuyến khích tạo kỷ niệm (đặt tên, bế, chụp ảnh, lấy dấu chân/tay).</li>
+                                        <li><strong>Điều tra nguyên nhân (Workup):</strong>
+                                            <ul class="list-disc pl-4">
+                                                <li>Mạnh mẽ khuyến khích thực hiện <strong>khám nghiệm tử thi thai nhi và nhau thai</strong> – đây là xét nghiệm quan trọng nhất.</li>
+                                                <li>Xét nghiệm di truyền của thai (Karyotype/Microarray).</li>
+                                                <li>Xét nghiệm của mẹ: hội chứng Antiphospholipid, tầm soát đái tháo đường, bệnh tuyến giáp...</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>Hỗ trợ sau sinh:</strong> Theo dõi trầm cảm sau sinh, hỗ trợ tâm lý, giới thiệu đến các nhóm hỗ trợ. Xử lý tình trạng xuống sữa.</li>
+                                        <li><strong>Lần mang thai sau:</strong> Lên kế hoạch và tư vấn trước khi mang thai. Cần theo dõi chặt chẽ hơn (siêu âm tăng trưởng, Doppler, theo dõi cử động thai) và có thể cân nhắc sinh sớm hơn.</li>
+                                    </ul>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-8 text-sm text-gray-500">
+            <p class="font-bold text-blue-900">Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Lấy tất cả các content và button
+            const contents = document.querySelectorAll('.tab-content');
+            const buttons = document.querySelectorAll('.tab-button');
+
+            // Ẩn tất cả content và xóa class active của button
+            contents.forEach(content => content.classList.add('hidden'));
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Hiển thị content và thêm class active cho button được chọn
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+    </script>
+</body>
+</html>
+
